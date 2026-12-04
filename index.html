@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>Expense Tracker</h1>
+            <p>Manage your income and expenses easily</p>
+        </div>
+
+        <div class="header-buttons">
+            <button id="themeBtn" type="button">🌙 Dark Mode</button>
+            <button id="exportBtn" type="button">Export CSV</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+
+            <div class="summary-card income">
+                <h3>Total Income</h3>
+                <p id="totalIncome">₹0.00</p>
+            </div>
+
+            <div class="summary-card expense">
+                <h3>Total Expenses</h3>
+                <p id="totalExpense">₹0.00</p>
+            </div>
+
+            <div class="summary-card balance">
+                <h3>Current Balance</h3>
+                <p id="balance">₹0.00</p>
+            </div>
+
+        </section>
+
+        <!-- Add Transaction Section -->
+        <section class="form-section">
+
+            <h2>Add New Transaction</h2>
+
+            <form id="transactionForm">
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Enter description"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+
+                    <select id="type" required>
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Pocket Money">Pocket Money</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Education">Education</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="add-btn">
+                    + Add Transaction
+                </button>
+
+                <p id="errorMessage" class="error-message"
+                   role="alert"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="transaction-section">
+
+            <div class="transaction-heading">
+                <h2>Transaction History</h2>
+
+                <label for="filter">Filter:</label>
+
+                <select id="filter">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expenses</option>
+                </select>
+            </div>
+
+            <div id="transactionList">
+
+                <!-- Transactions appear here using JavaScript -->
+
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No transactions yet. Add your first transaction!
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Student Expense Tracker | Created using HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
